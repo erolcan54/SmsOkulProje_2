@@ -1,0 +1,99 @@
+﻿@using Entity.Concrete
+@model List<BehaviourType>
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+
+            <header class="widget-header">
+                <h4 class="widget-title pull-left">BehaviourType Listesi</h4>
+                <a href="@Url.Action("BehaviourTypeAdd","BehaviourType")" class="pull-right btn btn-primary">Davranış Türü Ekle</a>
+            </header>
+            <hr class="widget-separator" />
+            <div class="widget-body">
+                <div class="table-responsive">
+                    <table class="table no-cellborder">
+                        <thead>
+                            <tr>
+                                <th>Davranış Tür Adı</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.BehaviourTypeName</td>
+                                    <td>
+                                        <a class="btn mw-sm btn-warning" href="@Url.Action("BehaviourTypeUpdate","BehaviourType",new {area="Admin", id=item.Id})">Güncelle</a>
+                                        <a id="btnBehaviourTypeSil" data-id="@item.Id" class="btn mw-sm btn-danger">Sil</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- .widget -->
+    </div><!-- END column -->
+</div><!-- .row -->
+@section Scripts {
+    <script>
+        $(document).on("click", "#btnBehaviourTypeSil", function () {
+
+            var id = $(this).data("id");
+
+        Swal.fire({
+            title: "Emin misiniz?",
+            text: "Davranış Türü bilgisi silinecek!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Evet, Sil!",
+            cancelButtonText:"İptal"
+        }).then((result) => {
+          if (result.isConfirmed) {
+              $.ajax({
+                    url: '@Url.Action("BehaviourTypeDelete", "BehaviourType", new { area = "Admin" })',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (data) {
+                        let success = data.Success;  // JSON'dan success değerini al
+                        let message = data.Message;  // JSON'dan message değerini al
+
+                        if (success) {
+                            Swal.fire({
+                               title: "Silindi!",
+                                text: message,
+                                icon: "success",
+                                type: "success",
+                                confirmButtonClass: 'btn-success',
+                                confirmButtonText: "Tamam"
+                                    }).then((res) => {
+                                      if (res.isConfirmed) {
+                                        window.location.href = '@Url.Action("Index", "BehaviourType", new { area = "Admin" })';
+                                      }
+                                    });
+                        }
+                        else {
+                             Swal.fire({
+                                title: 'HATA',
+                                text: message,
+                                type: 'error',
+                                confirmButtonClass: 'btn-danger',
+                                confirmButtonText: 'Tamam',
+                            });
+                        }
+                    }
+                });
+          }
+        });
+
+        });
+    </script>
+
+}

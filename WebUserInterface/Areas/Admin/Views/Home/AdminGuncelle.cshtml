@@ -1,0 +1,59 @@
+﻿@using Entity.Dto.Administrator
+@model DisplayAdministratorDto
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <header class="widget-header">
+                <h4 class="widget-title">@Model.Name @Model.SurName</h4>
+            </header>
+            <hr class="widget-separator" />
+            <div class="widget-body">
+                <form asp-controller="Home" asp-action="AdminGuncelle" method="post" class="form-horizontal">
+                    <input type="hidden" name="Id" asp-for="@Model.Id" value="@Model.Id" />
+                    <input type="hidden" name="CreatedDate" asp-for="@Model.CreatedDate" value="@Model.CreatedDate" />
+                    <input type="hidden" name="DeletedDate" asp-for="@Model.DeletedDate" value="@Model.DeletedDate" />
+                    <input type="hidden" name="UpdatedDate" asp-for="@Model.UpdatedDate" value="@Model.UpdatedDate" />
+                    <input type="hidden" name="Status" asp-for="@Model.Status" value="@Model.Status" />
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Ad</label>
+                        <div class="col-sm-9">
+                            <input type="text" value="@Model.Name" name="Name" asp-for="@Model.Name" id="control-demo-4" class="form-control" placeholder="Ad Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Soyad</label>
+                        <div class="col-sm-9">
+                            <input type="text" value="@Model.SurName" name="SurName" asp-for="@Model.SurName" id="control-demo-4" class="form-control" placeholder="Soyad Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Telefon</label>
+                        <div class="col-sm-9">
+                            <input type="text" value="@Model.Phone" name="Phone" id="control-demo-4" asp-for="@Model.Phone" class="form-control" placeholder="Telefon Numarasını Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <input type="submit" class="btn btn-primary col-md-offset-3" value="Güncelle">
+                </form>
+                @if (ViewData["UpdateSuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>BAŞARILI ! @ViewData["UpdateSuccessMessage"]</strong>
+                    </div>
+                }
+                @if (ViewData["UpdateErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>HATA ! @ViewData["UpdateErrorMessage"]</strong>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

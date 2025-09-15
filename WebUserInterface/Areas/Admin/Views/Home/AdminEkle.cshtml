@@ -1,0 +1,52 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <header class="widget-header">
+                <h4 class="widget-title">Administrtor Ekleme Paneli</h4>
+            </header>
+            <hr class="widget-separator" />
+            <div class="widget-body">
+                <form asp-controller="Home" asp-action="AdminEkle" method="post" class="form-horizontal">
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Ad</label>
+                        <div class="col-sm-9">
+                            <input type="text" name="Name"  id="control-demo-4" class="form-control" placeholder="Ad Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Soyad</label>
+                        <div class="col-sm-9">
+                            <input type="text" name="SurName" id="control-demo-4" class="form-control" placeholder="Soyad Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Telefon</label>
+                        <div class="col-sm-9">
+                            <input type="text" name="Phone" id="control-demo-4"  class="form-control" placeholder="Telefon Numarasını Yazınız">
+                        </div>
+                    </div><!-- .form-group -->
+                    <input type="submit" class="btn btn-primary col-md-offset-3" value="Kaydet">
+                </form>
+                @if (ViewData["AddSuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>BAŞARILI ! @ViewData["AddSuccessMessage"]</strong>
+                    </div>
+                }
+                @if (ViewData["AddErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>HATA ! @ViewData["AddErrorMessage"]</strong>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

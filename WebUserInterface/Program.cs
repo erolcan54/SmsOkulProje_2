@@ -1,0 +1,62 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System.Net.Http.Headers;
+using WebUserInterface.Services.JwtTokenServices;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+
+// Add services to the container.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(opts => opts.JsonSerializerOptions.PropertyNamingPolicy = null)
+    .AddXmlSerializerFormatters();
+
+builder.Services.AddHttpClient("ClientOYS", cfg => {
+    var tokenService = builder.Services.BuildServiceProvider().GetRequiredService<IJwtTokenService>();
+    var token = tokenService.GetUserToken;
+    cfg.BaseAddress = new Uri("https://localhost:7228/api/");
+    if (token != null)
+    {
+        cfg.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenService.GetUserToken);
+    }
+
+});
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddCookie("Bearer", opt => {
+    opt.LoginPath = "/Home/Index";
+    opt.LogoutPath = "/Home/Logout";
+    opt.AccessDeniedPath = "/ErrorPage/AccessDenied403";
+    opt.Cookie.SameSite = SameSiteMode.Strict;
+    opt.Cookie.HttpOnly = true;
+    opt.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    opt.Cookie.Name = "OkulYonetimSistemiJwt";
+});
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+//app.UseStatusCodePagesWithReExecute("/ErrorPage/NotFound404");
+
+app.MapControllerRoute(
+  name: "areas",
+  pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+);
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();

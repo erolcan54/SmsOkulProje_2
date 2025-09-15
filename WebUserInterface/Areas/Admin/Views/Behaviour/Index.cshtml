@@ -1,0 +1,194 @@
+﻿@using Entity.Concrete
+@{
+    Layout = "_AdminLayout";
+    List<Behaviour> positiveBehaviourList = ViewData["PositiveBehaviourList"] as List<Behaviour>;
+    List<Behaviour> negativeBehaviourList = ViewData["NegativeBehaviourList"] as List<Behaviour>;
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <div class="col-md-6 col-sm-6">
+                <div class="widget">
+                    <header class="widget-header">
+                        <h4 class="widget-title">Olumlu Davranış Sayısı</h4>
+                    </header><!-- .widget-header -->
+                    <hr class="widget-separator">
+                    <div class="widget-body p-t-lg">
+                        <div class="clearfix m-b-md">
+                            <h3 class="pull-left text-success m-0 fw-500">
+                                <span class="counter" data-plugin="counterUp">
+                                    @ViewData["PositiveBehaviourCount"]
+                                </span>
+                            </h3>
+                            <div class="pull-right watermark">:)</div>
+                        </div>
+                        <a class="btn mw-sm btn-success" href="@Url.Action("BehaviourAdd","Behaviour",new {area="Admin",id=1})">Ekle</a>
+                    </div><!-- .widget-body -->
+                </div><!-- .widget -->
+            </div><!-- END column -->
+
+            <div class="col-md-6 col-sm-6">
+                <div class="widget">
+                    <header class="widget-header">
+                        <h4 class="widget-title">Olumsuz Davranış Sayısı</h4>
+                    </header><!-- .widget-header -->
+                    <hr class="widget-separator">
+                    <div class="widget-body p-t-lg">
+                        <div class="clearfix m-b-md">
+                            <h3 class="pull-left text-danger m-0 fw-500">
+                                <span class="counter" data-plugin="counterUp">
+                                    @ViewData["NegativeBehaviourCount"]
+                                </span>
+                            </h3>
+                            <div class="pull-right watermark">:(</div>
+                        </div>
+                        <a class="btn mw-sm btn-danger" href="@Url.Action("BehaviourAdd","Behaviour",new {area="Admin",id=2})">Ekle</a>
+                    </div><!-- .widget-body -->
+                </div><!-- .widget -->
+            </div><!-- END column -->
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <div class="col-md-6 col-sm-6">
+                <div class="widget">
+                    <header class="widget-header">
+                        <h4 class="widget-title text-success">Olumlu Davranışlar</h4>
+                    </header><!-- .widget-header -->
+                    <hr class="widget-separator">
+                    <div class="widget-body">
+                        @if (positiveBehaviourList.Count() > 0)
+                        {
+                            <table class="table table-striped">
+                                <tr>
+                                    <th>Davranış Adı</th>
+                                </tr>
+
+                                @foreach (var item in positiveBehaviourList)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div>@item.BehaviourName</div>
+                                            <div class="m-t-sm">
+                                                <a class="btn btn-sm btn-primary" href="@Url.Action("BehaviourUpdate","Behaviour",new {area="Admin", id=item.Id})">Güncelle</a>
+                                                <a id="btnBehaviourSil" data-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="alert alert-danger alert-dismissible" role="alert">
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <strong>Uyarı ! </strong>
+                                <span>Olumlu davranış listesi boş.</span>
+                            </div>
+                        }
+                    </div><!-- .widget-body -->
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6">
+                <div class="widget">
+                    <header class="widget-header">
+                        <h4 class="widget-title text-danger">Olumsuz Davranışlar</h4>
+                    </header><!-- .widget-header -->
+                    <hr class="widget-separator">
+                    <div class="widget-body">
+                        @if (negativeBehaviourList.Count() > 0)
+                        {
+                            <table class="table table-striped">
+                                <tr>
+                                    <th>Davranış Adı</th>
+                                </tr>
+
+                                @foreach (var item in negativeBehaviourList)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div>@item.BehaviourName</div>
+                                            <div class="m-t-sm">
+                                                <a class="btn btn-sm btn-primary" href="@Url.Action("BehaviourUpdate","Behaviour",new {area="Admin", id=item.Id})">Güncelle</a>
+                                                <a id="btnBehaviourSil" data-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="alert alert-danger alert-dismissible" role="alert">
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                <strong>Uyarı ! </strong>
+                                <span>Olumsuz davranış listesi boş.</span>
+                            </div>
+                        }
+                    </div><!-- .widget-body -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on("click", "#btnBehaviourSil", function () {
+            var id = $(this).data("id");
+        Swal.fire({
+            title: "Emin misiniz?",
+            text: "Davranış verisi silinecek!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Evet, Sil!",
+            cancelButtonText:"İptal"
+        }).then((result) => {
+          if (result.isConfirmed) {
+              $.ajax({
+                    url: '@Url.Action("BehaviourDelete", "Behaviour", new { area = "Admin" })',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (data) {
+                        let success = data.Success;  // JSON'dan success değerini al
+                        let message = data.Message;  // JSON'dan message değerini al
+
+                        if (success) {
+                            Swal.fire({
+                               title: "Silindi!",
+                                text: message,
+                                icon: "success",
+                                type: "success",
+                                confirmButtonClass: 'btn-success',
+                                confirmButtonText: "Tamam"
+                                    }).then((res) => {
+                                      if (res.isConfirmed) {
+                                        window.location.href = '@Url.Action("Index", "Behaviour", new { area = "Admin" })';
+                                      }
+                                    });
+                        }
+                        else {
+                             Swal.fire({
+                                title: 'HATA',
+                                text: message,
+                                type: 'error',
+                                confirmButtonClass: 'btn-danger',
+                                confirmButtonText: 'Tamam',
+                            });
+                        }
+                    }
+                });
+          }
+        });
+
+        });
+    </script>
+
+}

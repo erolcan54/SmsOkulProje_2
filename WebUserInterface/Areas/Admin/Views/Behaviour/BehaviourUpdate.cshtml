@@ -1,0 +1,41 @@
+﻿@using Entity.Concrete
+@model Behaviour
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <header class="widget-header">
+                <h4 class="widget-title">
+                        <span class="text-secondary">Davranış Güncelleme Paneli</span>
+                </h4>
+            </header>
+            <hr class="widget-separator" />
+            <div class="widget-body">
+                <form asp-controller="Home" asp-action="BehaviourUpdate" method="post" class="form-horizontal">
+                    <input type="hidden" name="BehaviourTypeId" value="@Model.BehaviourTypeId" />
+                    <input type="hidden" name="Status" value="@Model.Status" />
+                    <input type="hidden" name="CreatedDate" value="@Model.CreatedDate" />
+                    <input type="hidden" name="UpdatedDate" value="@Model.UpdatedDate" />
+                    <input type="hidden" name="DeletedDate" value="@Model.DeletedDate" />
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Davranış Adı</label>
+                        <div class="col-sm-9">
+                            <input type="text" value="@Model.BehaviourName" name="BehaviourName" id="control-demo-4" class="form-control" placeholder="Ad Yazınız" required>
+                        </div>
+                    </div><!-- .form-group -->
+                    <input type="submit" class="btn btn-primary col-md-offset-3" value="Güncelle">
+                </form>
+                @if (ViewData["UpdateErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>HATA ! @ViewData["UpdateErrorMessage"]</strong>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

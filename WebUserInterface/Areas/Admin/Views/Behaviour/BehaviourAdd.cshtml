@@ -1,0 +1,57 @@
+﻿@using Entity.Concrete
+@using Entity.Dto.BehaviourDtos
+@model CreateBehaviourDto
+@{
+    Layout = "_AdminLayout";
+    int behaviourId = int.Parse(ViewData["behaviourId"].ToString());
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+            <header class="widget-header">
+                <h4 class="widget-title">
+                    @if (behaviourId == 1)
+
+                    {
+                        <span class="text-success">Olumlu Davranış Ekleme Paneli</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Olumsuz Davranış Ekleme Paneli</span>
+                    }
+                </h4>
+            </header>
+            <hr class="widget-separator" />
+            <div class="widget-body">
+                <form asp-controller="Home" asp-action="BehaviourAdd" method="post" class="form-horizontal">
+                    <input type="hidden" name="BehaviourTypeId" value="@behaviourId" />
+                    <div class="form-group">
+                        <label for="control-demo-4" class="col-sm-3">Davranış Adı</label>
+                        <div class="col-sm-9">
+                            <input type="text" name="BehaviourName" id="control-demo-4" class="form-control" placeholder="Ad Yazınız" required>
+                        </div>
+                    </div><!-- .form-group -->
+                    <input type="submit" class="btn btn-primary col-md-offset-3" value="Kaydet">
+                </form>
+                @if (ViewData["AddSuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>BAŞARILI ! @ViewData["AddSuccessMessage"]</strong>
+                    </div>
+                }
+                @if (ViewData["AddErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger text-center text-white-50  m-t-xl alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong>HATA ! @ViewData["AddErrorMessage"]</strong>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+}
